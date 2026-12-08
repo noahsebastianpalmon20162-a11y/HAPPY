@@ -7,6 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Descomprimir proyecto
+        run: unzip -q happyplayground3d-source.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -14,8 +16,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.10.2
-      - run: gradle build --no-daemon
+      - name: Compilar
+        run: cd happyplayground3d && gradle build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: happyplayground-jar
-          path: build/libs/*.jar
+          path: happyplayground3d/build/libs/*.jar
